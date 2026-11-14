@@ -74,7 +74,10 @@ export function decide(bcrypt, stored, password, sync) {
   const isSeeded = stored === SEEDED_HASH || matches(bcrypt, SEEDED_PASSWORD, stored);
   const isLocked = stored.startsWith(LOCK_PREFIX);
   if (!isSeeded && !isLocked && !sync) {
-    return { action: 'keep', reason: 'the admin password is managed in Umami (UMAMI_ADMIN_PASSWORD_SYNC=false); UMAMI_ADMIN_PASSWORD was not applied' };
+    if (typeof password === 'string' && matches(bcrypt, password, stored)) {
+      return { action: 'keep', reason: 'the admin password matches UMAMI_ADMIN_PASSWORD' };
+    }
+    return { action: 'keep', reason: 'the admin password was changed in Umami and is kept (set UMAMI_ADMIN_PASSWORD_SYNC=true to apply UMAMI_ADMIN_PASSWORD)' };
   }
   const problem = passwordProblem(password);
   if (problem === null) {
