@@ -1,5 +1,7 @@
 # Deploy and Host Umami with Railway
 
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/umami-v3-privacy-first-web-analytics?referralCode=20H68q)
+
 Umami is an open-source, privacy-focused alternative to Google Analytics: page views, visitors, referrers, events, funnels and more, without cookies or personal data. This community template runs Umami v3.5.0 with Postgres, and replaces the public default login (admin/umami) with a generated password before the dashboard goes online.
 
 ## About Hosting Umami
