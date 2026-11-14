@@ -4,7 +4,7 @@ Umami is an open-source, privacy-focused alternative to Google Analytics: page v
 
 ## About Hosting Umami
 
-Umami needs one Node.js service and a PostgreSQL database. Its database migration creates an administrator with the well-known password `umami`, so a fresh public instance can be taken over by anyone who logs in first. This template sets your own generated password on that account during boot, before the server listens, and checks it on every deploy. The Umami version is pinned by tag and digest, Umami waits for Postgres on a cold start instead of crash-looping, migrations retry while the database finishes starting, and telemetry is off. RAM_TBD
+Umami needs one Node.js service and a PostgreSQL database. Its database migration creates an administrator with the well-known password `umami`, so a fresh public instance can be taken over by anyone who logs in first. This template sets your own generated password on that account during boot, before the server listens, and checks it on every deploy. The Umami version is pinned by tag and digest, Umami waits for Postgres on a cold start instead of crash-looping, migrations retry while the database finishes starting, and telemetry is off. Measured on Railway: about 0.1-0.3 GB of RAM for Umami and under 0.1 GB for Postgres, so it runs on every plan, Free included.
 
 ## Common Use Cases
 
@@ -47,7 +47,7 @@ Umami needs one Node.js service and a PostgreSQL database. Its database migratio
 
 **Custom domain.** Add it in the Umami service's Settings → Networking and use it in your tracking code. A custom domain on your own site's domain (for example `stats.{your-domain}`) is also less likely to be blocked by ad blockers.
 
-**Resources and plans.** RAM_TBD
+**Resources and plans.** Measured on Railway (Umami 3.5.0, 2026-11-14): Umami uses about 0.1-0.16 GB of RAM at idle and up to about 0.3 GB while serving the dashboard and collecting events; Postgres uses about 0.06-0.1 GB. Under a 0.5 GB limit (the Free plan's per-service cap) login, website setup and event collection all worked. That is roughly $2-4 a month at Railway's usage prices for a small site, so every plan works: Free, Trial, Hobby and Pro. Database size grows with traffic; Free and Trial volumes are small, so busy sites belong on Hobby or Pro.
 
 **Scaling.** One Umami replica handles a lot of traffic, since each page view is one small insert. For more throughput raise the service's CPU and memory or add replicas (the service has no volume). For very large sites Umami also supports ClickHouse and Redis; they are not part of this template.
 

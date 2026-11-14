@@ -34,7 +34,7 @@ Umami 3.5.0's own "change the seeded password" prompt never appears (the hash is
 
 ## Improvements over market templates
 
-Market (2026-11, from the caller's scan): Umami ≈165 recent deploys, leader ≈1.7k active, health 96. Typical gaps:
+Market (2026-11, from the caller's scan): Umami ≈165 recent deploys, leader ≈1.7k active, health 96. Typical gaps we guard against (common in community templates, not checked one by one):
 
 - Default admin/umami left active on a public domain → replaced before the server starts, verified by test.
 - Unpinned images (`postgresql-latest`, `latest`) → tag + digest.
@@ -45,7 +45,15 @@ Market (2026-11, from the caller's scan): Umami ≈165 recent deploys, leader �
 
 ## Resources
 
-RAM_TBD
+Measured on Railway, test project, 2026-11-14 (Umami 3.5.0, Postgres 18.6):
+
+| Service | Idle, no limit | Under a 0.5 GB limit (with login, website setup, pageview) | CPU idle |
+|---|---|---|---|
+| Umami | 0.11-0.16 GB | 0.17-0.31 GB (includes the redeploy overlap); all checks passed | ~0 vCPU |
+| Postgres | 0.06-0.10 GB | — | ~0 vCPU |
+
+Estimated cost for a small site: ~0.25 GB RAM ≈ $2.5/month + a little CPU and volume ≈ **$2-4/month**.
+Plans: Free, Trial, Hobby and Pro. Volume size grows with traffic (Free/Trial volumes are small).
 
 Railway prices: RAM $10/GB-month, vCPU $20/vCPU-month, volume $0.15/GB-month.
 
