@@ -1,6 +1,6 @@
-# Umami v3 Privacy-First Web Analytics: composer spec
+# Umami Privacy-First Web Analytics: composer spec
 
-Listing name: **Umami v3 Privacy-First Web Analytics**
+Listing name: **Umami Privacy-First Web Analytics**
 Description (74 chars): Cookie-free Google Analytics alternative with Postgres and a secure login.
 Category: Analytics. Icon: `https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/umami.svg`
 Repository: `baranberkay96/umami-railway` (this folder is the repo root).
